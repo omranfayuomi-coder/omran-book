@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كتاب: مفاتيح الهدوء العميق — نسخة مطوّلة بالحِكم</title>
+    <style>
+        /* خلفية جميلة ومتدرجة */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 45%, #1e3a5f 100%);
+            min-height: 100vh;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+            line-height: 2.05;
+        }
+
+        /* رأس الموقع */
+        header {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        header p {
+            margin: 6px 0 0;
+            color: #cbd5e1;
+            font-size: 15px;
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 880px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        /* بطاقة الكتاب وصفحاته */
+        .book-card {
+            background-color: #fdfbf7;
+            border-radius: 16px;
+            padding: 38px 42px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            border: 1px solid #e7e1d5;
+            margin-bottom: 30px;
+        }
+
+        .book-meta {
+            text-align: center;
+            border-bottom: 2px solid #e7e1d5;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+        }
+
+        .book-meta h2 {
+            margin: 0;
+            font-size: 29px;
+            color: #0f172a;
+        }
+
+        .book-meta .author {
+            display: inline-block;
+            margin-top: 6px;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        /* شريط تقدم القراءة */
+        .progress-wrapper {
+            background-color: #e2e8f0;
+            height: 8px;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 20%;
+            background: linear-gradient(90deg, #0ea5e9, #10b981);
+            transition: width 0.35s ease;
+        }
+
+        /* الصفحات */
+        .page {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-title {
+            color: #0369a1;
+            font-size: 22px;
+            border-right: 4px solid #0ea5e9;
+            padding-right: 12px;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .page p {
+            font-size: 18px;
+            color: #334155;
+            text-align: justify;
+            margin-bottom: 18px;
+        }
+
+        /* صندوق الحكمة داخل الصفحة */
+        .wisdom-quote {
+            background-color: #f0f9ff;
+            border-right: 4px solid #0284c7;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 20px 0;
+            color: #0c4a6e;
+            font-weight: 600;
+            font-size: 17px;
+        }
+
+        .page-number {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 14px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* أزرار التنقل بين الصفحات */
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            border-top: 1px solid #e7e1d5;
+            padding-top: 20px;
+        }
+
+        .page-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn {
+            background-color: #0f172a;
+            color: #ffffff;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background-color: #0369a1;
+        }
+
+        .nav-btn:disabled {
+            background-color: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .num-btn {
+            background-color: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 8px 13px;
+        }
+
+        .num-btn.active {
+            background-color: #0ea5e9;
+            color: #ffffff;
+            border-color: #0ea5e9;
+        }
+
+        /* بطاقات الفائدة والنصيحة */
+        .info-box {
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: 14px;
+            padding: 28px 32px;
+            margin-bottom: 22px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+            border-right: 6px solid #0ea5e9;
+        }
+
+        .info-box.recommend {
+            border-right-color: #10b981;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            font-size: 21px;
+            color: #0f172a;
+        }
+
+        .info-box ul {
+            padding-right: 20px;
+            margin: 0;
+            font-size: 17px;
+            color: #334155;
+        }
+
+        .info-box li {
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            margin: 0;
+            font-size: 17px;
+            color: #334155;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px 35px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .book-card {
+                padding: 24px 18px;
+            }
+            .page p, .wisdom-quote {
+                font-size: 16px;
+            }
+            .pagination {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📚 مكتبة الصفحات التفاعلية</h1>
+        <p>نسخة مطوّلة من 5 صفحات مليئة بالتأملات والحِكم</p>
+    </header>
+
+    <div class="container">
+
+        <!-- الكتاب الكامل متعدد الصفحات -->
+        <article class="book-card">
+            <div class="book-meta">
+                <h2>مفاتيح الهدوء العميق</h2>
+                <span class="author">بقلم: كاتب افتراضي | 5 صفحات</span>
+            </div>
+
+            <!-- شريط تقدم القراءة -->
+            <div class="progress-wrapper">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- الصفحة 1 -->
+            <section class="page active" id="page-1">
+                <h3 class="page-title">الفصل الأول: ضجيج اللحظة وصفاء الداخل</h3>
+                <p>
+                    نعيش اليوم وسط سيل لا يتوقف من الإشعارات، والأخبار العاجلة، والمقارنات اليومية التي تُشعر الإنسان وكأنه متأخر دائماً عن سباق غير مرئي. ومع مرور الأيام، يعتاد العقل على الضجيج لدرجة تجعله يرتبك حين يجد نفسه وحيداً في سكون تام، وكأن الصمت صار غريباً عن حياتنا.
+                </p>
+                <p>
+                    غير أن الهدوء العميق ليس هروباً من الواقع ولا تهرّباً من المسؤوليات، بل هو ثبات داخلي يمكّنك من رؤية الأمور بحجمها الحقيقي بعيداً عن انفعالات اللحظة العابرة. فالموج العالي لا يُخيف السفينة إذا كانت راسخة، والظروف الصعبة لا تكسر إنساناً يملك بصيرة هادئة.
+                </p>
+                <div class="wisdom-quote">
+                    «حكمة: ليس كل صوت يستحق أن تلتفت إليه، وليس كل أمر عاجل يستحق أن يسرق طمأنينتك.»
+                </div>
+                <p>
+                    حين تتعلم أن تمنح نفسك مسافة قصيرة بين المثير وردّ الفعل، تكتشف أن نصف القلق الذي نعيشه ينشأ من التسرع في الحكم أو استباق المخاوف قبل أوانها.
+                </p>
+                <div class="page-number">— الصفحة 1 من 5 —</div>
+            </section>
+
+            <!-- الصفحة 2 -->
+            <section class="page" id="page-2">
+                <h3 class="page-title">الفصل الثاني: فنّ قول "لا" بحكمة</h3>
+                <p>
+                    كثير من الناس لا يتعبون من كثرة الأعمال الأساسية فحسب، بل يتعبون لأنهم يحملون على أكتافهم التزامات لا تخصهم، ويقولون "نعم" بدافع المجاملة أو الخوف من إغضاب الآخرين، ثم يدفعون الثمن من وقتهم وراحتهم الذهنية.
+                </p>
+                <p>
+                    إن من أصدق علامات النضج أن تعرف حدود طاقتك وتُحسن توزيعها. فالشجرة لا تثمر كل ثمار العالم دفعة واحدة؛ بل توجه غذاءها إلى فروعها القادرة على الحمل، ولو حاولت إرضاء كل غصن ضعيف لضعف أصلها.
+                </p>
+                <div class="wisdom-quote">
+                    «حكمة: كل "نعم" تقولها بلا وعي هي "لا" خفية تقولها لوقتك وراحتك وأولوياتك.»
+                </div>
+                <p>
+                    قول "لا" بأدب ووضوح ليس قسوة، بل هو احترام لنفسك وللآخرين معاً؛ لأنك حين تلتزم بما تستطيع الوفاء به بصدق، تصبح كلمتك أثمن وأكثر موثوقية.
+                </p>
+                <div class="page-number">— الصفحة 2 من 5 —</div>
+            </section>
+
+            <!-- الصفحة 3 -->
+            <section class="page" id="page-3">
+                <h3 class="page-title">الفصل الثالث: إيقاع اليوم البطيء</h3>
+                <p>
+                    ثقافتنا المعاصرة تمجّد السرعة وتُعامل التباطؤ وكأنه تقصير، لكن الحقيقة أن العقل البشري لم يُصمم ليعمل بكفاءة قصوى في حالة ركض مستمر من الصباح إلى المساء. فالإنسان الذي يلهث وراء كل مهمة يفقد لذة الإنجاز ويفقد الشعور بالحاضر.
+                </p>
+                <p>
+                    جرب أن تضع فواصل هادئة في يومك: كوب شاي تشربه دون شاشة، أو بضع دقائق من التنفس العميق بين اجتماع وآخر، أو مشياً هادئاً تتأمل فيه ما حولك. هذه اللحظات الصغيرة هي التي تعيد للعقل توازنه وتفتح أبواب الفكرة الصافية.
+                </p>
+                <div class="wisdom-quote">
+                    «حكمة: قد تسير أسرع حين تبطئ قليلاً لتتأكد أنك تسلك الطريق الصحيح.»
+                </div>
+                <p>
+                    البركة في الوقت لا تأتي من حشو الساعات بالمهام، بل من صفاء النية وحضور الذهن في اللحظة التي تعيشها الآن.
+                </p>
+                <div class="page-number">— الصفحة 3 من 5 —</div>
+            </section>
+
+            <!-- الصفحة 4 -->
+            <section class="page" id="page-4">
+                <h3 class="page-title">الفصل الرابع: قبول ما لا نملك تغييره</h3>
+                <p>
+                    أكبر استنزاف للطاقة النفسية يحدث عندما نحارب واقعاً قد وقع بالفعل، أو نستهلك قوّتنا في أمور خارجة عن دائرة تأثيرنا المباشر. نغضب من تغير الطقس أو تأخر ظرف أو موقف لم يسر كما خططنا له، فنضاعف ألم الموقف برفضه.
+                </p>
+                <p>
+                    القبول الواعي لا يعني الاستسلام أو السلبية، بل يعني أن تعترف بالحقيقة كما هي أولاً، ثم تسأل نفسك: ما الخطوة الحكيمة التي أستطيع اتخاذها من هنا؟ بهذا الفرق البسيط يتحول الإحباط إلى فعل بنّاء.
+                </p>
+                <div class="wisdom-quote">
+                    «حكمة: الرضا بما لا تملك تغييره يوفّر طاقتك لتصنع فرقاً حقيقياً فيما تملكه.»
+                </div>
+                <p>
+                    من يتصالح مع فكرة أن الحياة مزيج من التخطيط والقدر، يواجه المفاجآت بمرونة أكبر وقلب أخفّ حملاً.
+                </p>
+                <div class="page-number">— الصفحة 4 من 5 —</div>
+            </section>
+
+            <!-- الصفحة 5 -->
+            <section class="page" id="page-5">
+                <h3 class="page-title">الفصل الخامس: الهدوء كعادة يومية</h3>
+                <p>
+                    السكينة ليست حالة نادرة ننتظرها في نهاية السنة أو في رحلة بعيدة، بل هي عادة يومية تُبنى بالمداومة الهادئة. خطوة صغيرة صباحاً، وكلمة طيبة تُقال في وقتها، وتسامح يرفع عن قلبك ثقل الضغينة، كلها لبنات تبني بيتاً آمناً في داخلك.
+                </p>
+                <p>
+                    ومع تكرار هذه العادات البسيطة، ستلاحظ أن صوتك صار أهدأ في النقاش، ونظرتك أوسع عند الخلاف، وقدرتك على الصبر أعمق عند الاختبار.
+                </p>
+                <div class="wisdom-quote">
+                    «حكمة: ما تبنيه بهدوء كل يوم يبقى أطول مما تبنيه باندفاع لحظة واحدة.»
+                </div>
+                <p>
+                    ختاماً، تذكر أن الهدوء الحقيقي ليس غياب العواصف، بل وجود مرساة متينة في قلبك تجعلها تمر دون أن تغرقك.
+                </p>
+                <div class="page-number">— الصفحة 5 من 5 —</div>
+            </section>
+
+            <!-- أزرار التنقل -->
+            <div class="pagination">
+                <button class="nav-btn" id="prevBtn" onclick="changePage(currentPage - 1)" disabled>الصفحة السابقة</button>
+                <div class="page-buttons">
+                    <button class="num-btn active" onclick="changePage(1)">1</button>
+                    <button class="num-btn" onclick="changePage(2)">2</button>
+                    <button class="num-btn" onclick="changePage(3)">3</button>
+                    <button class="num-btn" onclick="changePage(4)">4</button>
+                    <button class="num-btn" onclick="changePage(5)">5</button>
+                </div>
+                <button class="nav-btn" id="nextBtn" onclick="changePage(currentPage + 1)">الصفحة التالية</button>
+            </div>
+        </article>
+
+        <!-- وش استفدت من الكتاب -->
+        <section class="info-box">
+            <h3>💡 وش استفدت من الكتاب؟</h3>
+            <ul>
+                <li><strong>تهدئة ردّ الفعل:</strong> تعلمت أن أترك مساحة صغيرة للتفكير قبل الاستجابة للضغوط أو الإشعارات أو المواقف المزعجة.</li>
+                <li><strong>حماية الطاقة بالحدود الواضحة:</strong> أدركت أن قول "لا" بحكمة يحمي وقتي وتركيزي للأمور ذات القيمة الحقيقية.</li>
+                <li><strong>قوة التباطؤ الواعي:</strong> التوقف القصير خلال اليوم يجدد صفاء الذهن ويجعل الإنجاز أكثر عمقاً واتزاناً.</li>
+                <li><strong>توجيه الجهد نحو ما أملكه:</strong> تقبّل الأمور الخارجة عن إرادتي وفّر طاقتي للعمل على ما أستطيع تغييره فعلاً.</li>
+            </ul>
+        </section>
+
+        <!-- ليش أنصح بقراءة الكتاب -->
+        <section class="info-box recommend">
+            <h3>⭐ ليش أنصح بقراءة الكتاب؟</h3>
+            <p>
+                أنصح بقراءته لأنه يجمع بين طول النص الكافي للتأمل وكثافة الحِكم العملية التي تبقى في الذهن؛ فهو مناسب لكل من يبحث عن صفاء داخلي وتوازن حقيقي وسط تسارع الحياة اليومية دون تعقيد أو وعظ مبالغ فيه.
+            </p>
+        </section>
+
+    </div>
+
+    <footer>
+        جميع الحقوق محفوظة &copy; 2026
+    </footer>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 5;
+
+        function changePage(pageNum) {
+            if (pageNum < 1 || pageNum > totalPages) return;
+            currentPage = pageNum;
+
+            for (let i = 1; i <= totalPages; i++) {
+                document.getElementById(`page-${i}`).classList.toggle('active', i === currentPage);
+            }
+
+            const numButtons = document.querySelectorAll('.num-btn');
+            numButtons.forEach((btn, index) => {
+                btn.classList.toggle('active', index + 1 === currentPage);
+            });
+
+            document.getElementById('prevBtn').disabled = currentPage === 1;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages;
+
+            document.getElementById('progressBar').style.width = `${(currentPage / totalPages) * 100}%`;
+
+            document.querySelector('.book-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+
+</body>
+</html>
